@@ -1,0 +1,41 @@
+{
+  "name": "playwright-to-no-code",
+  "displayName": "Playwright to No Code",
+  "description": "Read Playwright test files as actions and expected results.",
+  "version": "1.2.0",
+  "publisher": "atch95",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/atch95/playwright-to-no-code.git" },
+  "bugs": { "url": "https://github.com/atch95/playwright-to-no-code/issues" },
+  "homepage": "https://github.com/atch95/playwright-to-no-code#readme",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Testing"],
+  "main": "./extension.cjs",
+  "scripts": { "test": "node --test", "package": "npx --yes @vscode/vsce@4.1.1 package" },
+  "dependencies": { "typescript": "5.9.3" },
+  "contributes": {
+    "commands": [
+      { "command": "playwrightToNoCode.open", "title": "Playwright: Read Test as Steps" },
+      { "command": "playwrightToNoCode.checkForUpdates", "title": "Playwright to No Code: Check for Updates" }
+    ],
+    "configuration": {
+      "title": "Playwright to No Code",
+      "properties": {
+        "playwrightToNoCode.checkForUpdatesOnOpen": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Check GitHub Releases when opening the reader, up to once per day. Installation requires your approval."
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        { "command": "playwrightToNoCode.open", "when": "resourceFilename =~ /\\.spec\\.[cm]?[jt]sx?$/", "group": "navigation" }
+      ],
+      "editor/title/context": [
+        { "command": "playwrightToNoCode.open", "when": "resourceFilename =~ /\\.spec\\.[cm]?[jt]sx?$/", "group": "navigation" }
+      ]
+    }
+  }
+}
